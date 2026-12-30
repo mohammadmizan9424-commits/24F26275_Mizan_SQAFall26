@@ -1,13 +1,24 @@
 def issue(seats):
     tickets = {}
-    for seat in seats:
-        if seat in tickets:
+    
+    for raw in seats:
+        if not isinstance(raw, str):
             continue
         else:
-            tickets[seat] = len(tickets) + 1
+            seat = raw.strip().upper()
+            
+            if seat == "":
+                continue
+            else:
+                if seat in tickets:
+                    continue
+                else:
+                    tickets[seat] = len(tickets) + 1
+
     return tickets
 
-seats = ["A1", " a1 ", "A2", "", None, "A3"]
+
+seats = [None]
 
 print("Ouro Festival Ticket Booking System")
 print("Booked Seats:", seats)
